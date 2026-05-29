@@ -1,0 +1,20 @@
+---
+description: How to use the project memory bank
+globs:
+alwaysApply: true
+---
+# Memory protocol
+
+At the START of any non-trivial task:
+1. Read `.ai/memory/projectContext.md` for architecture and domain facts.
+2. Read `.ai/memory/decisions.md` for prior architectural decisions.
+3. Read `.ai/memory/currentWork.md` for in-flight work streams.
+
+DURING work:
+- When you make an architectural or convention decision, append a dated
+  entry to `.ai/memory/decisions.md` (what was decided + why + alternatives
+  rejected).
+- Keep `.ai/memory/currentWork.md` updated with active streams and status.
+
+Do NOT silently change a prior decision — if you disagree with one in
+`decisions.md`, surface it and propose superseding it explicitly.

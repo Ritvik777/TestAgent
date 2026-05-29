@@ -1,0 +1,15 @@
+---
+description: Python implementation standards
+globs: "**/*.py"
+alwaysApply: false
+---
+# Python conventions
+
+- Prefer explicit exceptions over bare `except:`; log context, do not swallow errors.
+- Use `pathlib`, `logging`, and stdlib where sufficient before new dependencies.
+- New dependencies need a clear reason; pin in `requirements.txt` / `pyproject.toml`.
+- MongoDB: use projection; avoid unbounded `find()` without `limit`. Index filters
+  that appear in hot paths.
+- PostgreSQL: one migration per logical change; reversible when practical.
+- Qdrant: version collections in code or config; document distance metric and vector size.
+- AWS SDK (boto3): reuse clients where the project already does; handle pagination.

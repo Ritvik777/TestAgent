@@ -1,0 +1,29 @@
+---
+description: Core stack conventions applied to every agent in this repo
+globs:
+alwaysApply: true
+---
+# Stack conventions
+
+- **Language**: Python 3.11+. Type hints on public functions; prefer `dataclasses` /
+  Pydantic models at boundaries. Match existing style (sync vs async) in each module.
+- **APIs**: FastAPI (or existing framework) for HTTP. Keep route handlers thin —
+  validate input, authorize, delegate to services. No business logic buried in routers.
+- **PostgreSQL**: System of record for relational data. Migrations via Alembic (or
+  project standard). Parameterized queries only; no string-built SQL. Index and
+  transaction boundaries belong in service layer docs when non-obvious.
+- **MongoDB**: Document store for flexible / high-write shapes. Explicit schema
+  conventions in code (Pydantic or typed dicts). Avoid cross-DB transactions unless
+  designed; document consistency model in `decisions.md` when adding dual-write flows.
+- **Qdrant**: Vector search only — embeddings pipeline, collection naming, and
+  dimensionality must match production. Never hardcode API keys; use env / AWS secrets.
+- **Infra**: AWS (compute, RDS/Aurora, DocumentDB or Atlas, S3, Secrets Manager,
+  IAM). DNS and edge via Cloudflare — treat DNS/WAF changes as code-reviewed config,
+  not one-off dashboard edits.
+- **Tests are non-negotiable**: pytest + pytest-asyncio where async; use factories or
+  fixtures, not copy-paste setup. Integration tests may use testcontainers or marked
+  `@pytest.mark.integration` with documented env requirements.
+- **Quality bar**: Reject code that "works" but is structurally wrong. Treat any
+  unfamiliar library call as unverified until checked against real docs or this repo.
+- **Secrets**: Never commit credentials, `.env` with real values, or Cloudflare/AWS
+  tokens. Use least-privilege IAM and scoped API tokens.
